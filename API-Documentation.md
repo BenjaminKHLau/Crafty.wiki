@@ -369,3 +369,170 @@ Deletes an existing shop.
       "statusCode": 200
     }
     ```
+
+
+
+## Merchandise
+
+### Get all Merchandise
+
+Returns all the shops.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/merch
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "merch": [
+        {
+          "id": 1,
+          "owner_id": 1,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "merch_image_url": "image url",
+          "shop_id": 1
+        }
+      ]
+    }
+    ```
+
+### Get details of a Merchandise from an id
+
+Returns the details of a merchandise specified by its id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/merch/:merchId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "owner_id": 1,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "merch_image_url": "image url",
+          "shop_id": 1
+    }
+    ```
+
+
+### Create Merchandise
+
+Creates and returns new Merch.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/merch
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "owner_id": 1,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "merch_image_url": "image url",
+          "shop_id": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "owner_id": 1,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "merch_image_url": "image url",
+          "shop_id": 1
+    }
+    ```
+
+### Edit Merchandise
+
+Updates and returns an existing Merchandise.
+
+* Require Authentication: true
+* Require proper authorization: Merchandise must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/merch/:merchId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "owner_id": 1,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "merch_image_url": "image url",
+          "shop_id": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "id": 1,
+          "owner_id": 1,
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "merch_image_url": "image url",
+          "shop_id": 1
+    }
+    ```
+
+### Delete Merchandise
+
+Deletes an existing Merchandise.
+
+* Require Authentication: true
+* Require proper authorization: Merchandise must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/merch/:merchId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
